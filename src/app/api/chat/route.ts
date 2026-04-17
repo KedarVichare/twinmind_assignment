@@ -3,6 +3,8 @@ import { requireApiKey } from "@/lib/apiKey";
 import { chatCompletion, ChatMessage } from "@/lib/groq";
 import { DEFAULT_DETAIL_PROMPT, DEFAULT_CHAT_PROMPT } from "@/lib/prompts";
 
+export const runtime = "edge";
+
 interface SuggestionClick {
   type: string;
   title: string;

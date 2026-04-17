@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createSession } from "@/lib/sessionStore";
+import { encrypt } from "@/lib/crypto";
+
+export const runtime = "edge";
 
 async function validateGroqKey(apiKey: string): Promise<boolean> {
   try {
@@ -33,11 +35,12 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const sessionId = createSession(trimmedKey);
+    const encryptedKey = await encrypt(trimmedKey);
 
     const response = NextResponse.json({ success: true });
-    response.cookies.set("session_id", sessionId, {
+    response.cookies.set("api_key", encryptedKey, {
       httpOnly: true,
+      secure: true,
       sameSite: "strict",
       path: "/",
       maxAge: 86400,

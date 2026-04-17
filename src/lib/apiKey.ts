@@ -1,15 +1,15 @@
 import { cookies } from "next/headers";
-import { getApiKey } from "./sessionStore";
+import { decrypt } from "./crypto";
 
 export async function requireApiKey(): Promise<string> {
   const cookieStore = await cookies();
-  const sessionId = cookieStore.get("session_id")?.value;
-  if (!sessionId) {
+  const encryptedKey = cookieStore.get("api_key")?.value;
+  if (!encryptedKey) {
     throw new Error("No session");
   }
-  const apiKey = getApiKey(sessionId);
-  if (!apiKey) {
+  try {
+    return await decrypt(encryptedKey);
+  } catch {
     throw new Error("Session expired");
   }
-  return apiKey;
 }

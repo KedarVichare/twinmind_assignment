@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { requireApiKey } from "@/lib/apiKey";
 import { transcribeAudio } from "@/lib/groq";
 
+export const runtime = "edge";
+
 export async function POST(req: NextRequest) {
   try {
     const apiKey = await requireApiKey();

@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { requireApiKey } from "@/lib/apiKey";
 
+export const runtime = "edge";
+
 export async function GET() {
   try {
     await requireApiKey();
