@@ -4,12 +4,8 @@ A browser-based web app that listens to live audio, transcribes it in real time,
 
 ## Quick Start
 
-```bash
-npm install
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000), paste your Groq API key, and click **Continue**.
+Open this site
+https://twinmind-assignment-delta.vercel.app/, paste your Groq API key, and click **Continue**.
 
 ## Stack
 
